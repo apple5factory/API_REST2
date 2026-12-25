@@ -1,2 +1,9 @@
+name: registre-ml
 services:
-  
+  api:                          # notre application
+    image: ${IMAGE}:${TAG}      # image à lancer
+    ports:
+      - "8080:8080"             # port du PC : port du conteneur
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD}
+    restart: unless-stopped
