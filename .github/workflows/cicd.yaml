@@ -24,7 +24,7 @@ jobs:
       contents: read
       packages: write
     env:
-      IMAGE: ghcr.io/apple5factory/registre-ml
+      IMAGE: ghcr.io/apple5factory/api-rest2
     defaults:
       run:
         working-directory: devoir1
