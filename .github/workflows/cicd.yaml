@@ -16,3 +16,24 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: mvn -B package                # construit l'application
+
+        package:
+          needs: build                 # seulement si build réussit
+          runs-on: ubuntu-latest
+          permissions:
+            contents: read
+            packages: write            # droit de publier l'image
+          env:
+            IMAGE: ghcr.io/apple5factory/registre-ml
+          defaults:
+            run:
+              working-directory: devoir1
+          steps:
+            - uses: actions/checkout@v7
+            - uses: docker/login-action@v4
+              with:
+                registry: ghcr.io
+                username: ${{ github.actor }}
+                password: ${{ secrets.GITHUB_TOKEN }}
+            - run: docker build -t $IMAGE:${{ github.sha }} .
+            - run: docker push $IMAGE:${{ github.sha }}
