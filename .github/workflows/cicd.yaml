@@ -1,0 +1,18 @@
+name: CI-CD
+on:
+  push:
+    branches: [master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: devoir1
+    steps:
+      - uses: actions/checkout@v7          # récupère le code
+      - uses: actions/setup-java@v6        # installe Java 21
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: mvn -B package                # construit l'application
