@@ -6,7 +6,7 @@ Le projet utilise Java 21, Spring Boot, Spring Data JPA et H2.
 
 ## Lancer le projet dans IntelliJ IDEA
 
-1. Cloner le dépôt avec `git clone https://github.com/apple5factory/123.git` ou télécharger et extraire son archive ZIP.
+1. Cloner le dépôt avec `git clone https://github.com/apple5factory/API_REST2.git` ou télécharger et extraire son archive ZIP.
 2. Dans IntelliJ IDEA, choisir **File → Open** et ouvrir [devoir1/pom.xml](pom.xml) comme projet Maven.
 3. Sélectionner le **JDK 21**, puis attendre la fin de l’import Maven.
 4. Lancer la méthode `main` de [Devoir1Application.java](src/main/java/com/demo/devoir1/Devoir1Application.java).

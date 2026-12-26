@@ -1,2 +1,4 @@
-# Project exclude paths
-/devoir1/target/
+target/
+.idea/
+*.iml
+.env
